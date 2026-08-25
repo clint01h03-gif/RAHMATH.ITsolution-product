@@ -1,0 +1,600 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>RAHMATH.IT Solution – Dashboard</title>
+  <link rel="stylesheet" href="css/style.css" />
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="app-layout">
+    <!-- Sidebar -->
+    <aside class="sidebar" id="sidebar">
+      <div class="sidebar-header">
+        <div class="logo">
+          <i class="fas fa-cube"></i>
+          <span>RAHMATH.IT</span>
+        </div>
+        <button class="sidebar-close" id="sidebarClose"><i class="fas fa-times"></i></button>
+      </div>
+
+      <nav class="sidebar-nav">
+        <a href="#" class="nav-item active" data-page="dashboard">
+          <i class="fas fa-home"></i> <span>Dashboard</span>
+        </a>
+        <a href="#" class="nav-item" data-page="customers">
+          <i class="fas fa-users"></i> <span>Customers</span>
+        </a>
+        <a href="#" class="nav-item" data-page="inventory">
+          <i class="fas fa-boxes"></i> <span>Inventory</span>
+        </a>
+        <a href="#" class="nav-item" data-page="invoices">
+          <i class="fas fa-file-invoice"></i> <span>Invoices</span>
+        </a>
+        <a href="#" class="nav-item" data-page="payments">
+          <i class="fas fa-credit-card"></i> <span>Payments</span>
+        </a>
+        <a href="#" class="nav-item" data-page="analytics">
+          <i class="fas fa-chart-line"></i> <span>Analytics</span>
+        </a>
+        <a href="#" class="nav-item" data-page="ai">
+          <i class="fas fa-robot"></i> <span>AI Assistant</span>
+        </a>
+        <a href="#" class="nav-item" data-page="settings">
+          <i class="fas fa-cog"></i> <span>Settings</span>
+        </a>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="user-info">
+          <div class="avatar">A</div>
+          <div>
+            <strong id="userName">Admin User</strong>
+            <small id="userRole">Administrator</small>
+          </div>
+        </div>
+        <button class="btn-logout" id="logoutBtn">
+          <i class="fas fa-sign-out-alt"></i> Logout
+        </button>
+      </div>
+    </aside>
+
+    <!-- Main Content -->
+    <div class="main-content">
+      <!-- Header -->
+      <header class="top-header">
+        <button class="menu-toggle" id="menuToggle">
+          <i class="fas fa-bars"></i>
+        </button>
+        <div class="header-search">
+          <i class="fas fa-search"></i>
+          <input type="text" placeholder="Search customers, invoices..." id="globalSearch" />
+        </div>
+        <div class="header-actions">
+          <button class="icon-btn" id="themeToggle" title="Toggle Dark/Light">
+            <i class="fas fa-moon"></i>
+          </button>
+          <button class="icon-btn" id="notifBtn" title="Notifications">
+            <i class="fas fa-bell"></i>
+            <span class="badge">3</span>
+          </button>
+          <div class="header-user">
+            <div class="avatar">A</div>
+          </div>
+        </div>
+      </header>
+
+      <!-- Page Content -->
+      <main class="page-content" id="pageContent">
+        <!-- Dashboard Page (default) -->
+        <section id="page-dashboard" class="page active">
+          <div class="page-header">
+            <div>
+              <h1>Dashboard</h1>
+              <p>Welcome back! Here's what's happening today.</p>
+            </div>
+            <button class="btn btn-primary" onclick="showPage('invoices')">
+              <i class="fas fa-plus"></i> New Invoice
+            </button>
+          </div>
+
+          <!-- Stats Cards -->
+          <div class="stats-grid">
+            <div class="stat-card">
+              <div class="stat-icon blue"><i class="fas fa-rupee-sign"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Total Revenue</span>
+                <h3 class="stat-value">₹2,48,500</h3>
+                <span class="stat-change up"><i class="fas fa-arrow-up"></i> 12.5%</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon green"><i class="fas fa-file-invoice"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Invoices</span>
+                <h3 class="stat-value">148</h3>
+                <span class="stat-change up"><i class="fas fa-arrow-up"></i> 8.2%</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon purple"><i class="fas fa-users"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Customers</span>
+                <h3 class="stat-value">86</h3>
+                <span class="stat-change up"><i class="fas fa-arrow-up"></i> 4.1%</span>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-icon orange"><i class="fas fa-boxes"></i></div>
+              <div class="stat-info">
+                <span class="stat-label">Products</span>
+                <h3 class="stat-value">312</h3>
+                <span class="stat-change down"><i class="fas fa-arrow-down"></i> 2.3%</span>
+              </div>
+            </div>
+          </div>
+
+          <!-- Charts Row -->
+          <div class="charts-row">
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Sales Overview</h3>
+                <select id="salesPeriod">
+                  <option>Last 7 days</option>
+                  <option selected>Last 30 days</option>
+                  <option>Last 90 days</option>
+                </select>
+              </div>
+              <canvas id="salesChart" height="120"></canvas>
+            </div>
+            <div class="card chart-card">
+              <div class="card-header">
+                <h3>Revenue by Category</h3>
+              </div>
+              <canvas id="categoryChart" height="120"></canvas>
+            </div>
+          </div>
+
+          <!-- Recent + Low Stock -->
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header">
+                <h3>Recent Invoices</h3>
+                <a href="#" onclick="showPage('invoices')" class="link">View all</a>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Invoice</th>
+                      <th>Customer</th>
+                      <th>Amount</th>
+                      <th>Status</th>
+                    </tr>
+                  </thead>
+                  <tbody id="recentInvoices">
+                    <!-- Filled by JS -->
+                  </tbody>
+                </table>
+              </div>
+            </div>
+            <div class="card">
+              <div class="card-header">
+                <h3>Low Stock Alerts</h3>
+                <a href="#" onclick="showPage('inventory')" class="link">View all</a>
+              </div>
+              <ul class="alert-list" id="lowStockList">
+                <!-- Filled by JS -->
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- Customers Page -->
+        <section id="page-customers" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Customers</h1>
+              <p>Manage your customer database</p>
+            </div>
+            <button class="btn btn-primary" id="addCustomerBtn">
+              <i class="fas fa-plus"></i> Add Customer
+            </button>
+          </div>
+          <div class="card">
+            <div class="table-tools">
+              <input type="text" placeholder="Search customers..." id="customerSearch" class="search-input" />
+              <select id="customerFilter">
+                <option value="">All Status</option>
+                <option value="active">Active</option>
+                <option value="inactive">Inactive</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Name</th>
+                    <th>Email</th>
+                    <th>Phone</th>
+                    <th>Total Orders</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="customersTable">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Inventory Page -->
+        <section id="page-inventory" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Inventory</h1>
+              <p>Track products & stock levels</p>
+            </div>
+            <button class="btn btn-primary" id="addProductBtn">
+              <i class="fas fa-plus"></i> Add Product
+            </button>
+          </div>
+          <div class="card">
+            <div class="table-tools">
+              <input type="text" placeholder="Search products..." id="productSearch" class="search-input" />
+              <select id="stockFilter">
+                <option value="">All Stock</option>
+                <option value="low">Low Stock</option>
+                <option value="out">Out of Stock</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Product</th>
+                    <th>SKU</th>
+                    <th>Category</th>
+                    <th>Price</th>
+                    <th>Stock</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="inventoryTable">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Invoices Page -->
+        <section id="page-invoices" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Invoices</h1>
+              <p>Create & manage invoices</p>
+            </div>
+            <button class="btn btn-primary" id="newInvoiceBtn">
+              <i class="fas fa-plus"></i> New Invoice
+            </button>
+          </div>
+
+          <!-- Invoice Generator (hidden by default) -->
+          <div class="card invoice-generator" id="invoiceGenerator" style="display:none;">
+            <div class="card-header">
+              <h3>Create New Invoice</h3>
+              <button class="btn btn-ghost" id="closeInvoiceForm"><i class="fas fa-times"></i></button>
+            </div>
+            <form id="invoiceForm">
+              <div class="form-grid">
+                <div class="form-group">
+                  <label>Customer</label>
+                  <select id="invCustomer" required>
+                    <option value="">Select customer</option>
+                  </select>
+                </div>
+                <div class="form-group">
+                  <label>Invoice Date</label>
+                  <input type="date" id="invDate" required />
+                </div>
+                <div class="form-group">
+                  <label>Due Date</label>
+                  <input type="date" id="invDue" required />
+                </div>
+                <div class="form-group">
+                  <label>Status</label>
+                  <select id="invStatus">
+                    <option value="draft">Draft</option>
+                    <option value="sent">Sent</option>
+                    <option value="paid">Paid</option>
+                  </select>
+                </div>
+              </div>
+
+              <div class="invoice-items">
+                <h4>Items</h4>
+                <div class="table-wrap">
+                  <table>
+                    <thead>
+                      <tr>
+                        <th>Product</th>
+                        <th>Qty</th>
+                        <th>Price</th>
+                        <th>Total</th>
+                        <th></th>
+                      </tr>
+                    </thead>
+                    <tbody id="invoiceItemsBody">
+                      <tr>
+                        <td>
+                          <select class="item-product">
+                            <option value="">Select product</option>
+                          </select>
+                        </td>
+                        <td><input type="number" class="item-qty" value="1" min="1" /></td>
+                        <td><input type="number" class="item-price" value="0" step="0.01" /></td>
+                        <td class="item-total">₹0.00</td>
+                        <td><button type="button" class="btn-icon remove-item"><i class="fas fa-trash"></i></button></td>
+                      </tr>
+                    </tbody>
+                  </table>
+                </div>
+                <button type="button" class="btn btn-outline" id="addItemBtn">
+                  <i class="fas fa-plus"></i> Add Item
+                </button>
+              </div>
+
+              <div class="invoice-summary">
+                <div class="summary-row">
+                  <span>Subtotal</span>
+                  <strong id="invSubtotal">₹0.00</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Tax (18%)</span>
+                  <strong id="invTax">₹0.00</strong>
+                </div>
+                <div class="summary-row total">
+                  <span>Total</span>
+                  <strong id="invTotal">₹0.00</strong>
+                </div>
+              </div>
+
+              <div class="form-actions">
+                <button type="button" class="btn btn-outline" id="saveDraft">Save Draft</button>
+                <button type="submit" class="btn btn-primary">
+                  <i class="fas fa-file-pdf"></i> Generate & Download PDF
+                </button>
+              </div>
+            </form>
+          </div>
+
+          <!-- Invoices List -->
+          <div class="card" id="invoicesList">
+            <div class="table-tools">
+              <input type="text" placeholder="Search invoices..." id="invoiceSearch" class="search-input" />
+              <select id="invoiceStatusFilter">
+                <option value="">All Status</option>
+                <option value="paid">Paid</option>
+                <option value="pending">Pending</option>
+                <option value="overdue">Overdue</option>
+              </select>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Invoice #</th>
+                    <th>Customer</th>
+                    <th>Date</th>
+                    <th>Amount</th>
+                    <th>Status</th>
+                    <th>Actions</th>
+                  </tr>
+                </thead>
+                <tbody id="invoicesTable">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Payments Page -->
+        <section id="page-payments" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Payments</h1>
+              <p>Track all payment transactions</p>
+            </div>
+          </div>
+          <div class="stats-grid small">
+            <div class="stat-card">
+              <div class="stat-info">
+                <span class="stat-label">Received</span>
+                <h3 class="stat-value">₹1,86,200</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-info">
+                <span class="stat-label">Pending</span>
+                <h3 class="stat-value">₹42,800</h3>
+              </div>
+            </div>
+            <div class="stat-card">
+              <div class="stat-info">
+                <span class="stat-label">Overdue</span>
+                <h3 class="stat-value">₹19,500</h3>
+              </div>
+            </div>
+          </div>
+          <div class="card">
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th>Payment ID</th>
+                    <th>Invoice</th>
+                    <th>Customer</th>
+                    <th>Amount</th>
+                    <th>Method</th>
+                    <th>Date</th>
+                    <th>Status</th>
+                  </tr>
+                </thead>
+                <tbody id="paymentsTable">
+                  <!-- Filled by JS -->
+                </tbody>
+              </table>
+            </div>
+          </div>
+        </section>
+
+        <!-- Analytics Page -->
+        <section id="page-analytics" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Sales Analytics</h1>
+              <p>Detailed reports & insights</p>
+            </div>
+            <button class="btn btn-outline">
+              <i class="fas fa-download"></i> Export Excel
+            </button>
+          </div>
+          <div class="charts-row">
+            <div class="card chart-card full">
+              <div class="card-header">
+                <h3>Monthly Revenue Trend</h3>
+              </div>
+              <canvas id="monthlyChart" height="100"></canvas>
+            </div>
+          </div>
+          <div class="two-col">
+            <div class="card">
+              <div class="card-header"><h3>Top Customers</h3></div>
+              <ul class="rank-list" id="topCustomers">
+                <!-- Filled by JS -->
+              </ul>
+            </div>
+            <div class="card">
+              <div class="card-header"><h3>Top Products</h3></div>
+              <ul class="rank-list" id="topProducts">
+                <!-- Filled by JS -->
+              </ul>
+            </div>
+          </div>
+        </section>
+
+        <!-- AI Assistant Page -->
+        <section id="page-ai" class="page">
+          <div class="page-header">
+            <div>
+              <h1>AI Business Assistant</h1>
+              <p>Ask anything about your business data</p>
+            </div>
+          </div>
+          <div class="ai-container">
+            <div class="ai-chat" id="aiChat">
+              <div class="ai-message bot">
+                <div class="ai-avatar"><i class="fas fa-robot"></i></div>
+                <div class="ai-bubble">
+                  Hello! I'm your RAHMATH.IT AI Assistant. I can help with sales insights, invoice summaries, inventory alerts, and more. What would you like to know?
+                </div>
+              </div>
+            </div>
+            <div class="ai-input-area">
+              <input type="text" id="aiInput" placeholder="Ask: 'Show top customers this month' or 'Which products are low stock?'" />
+              <button class="btn btn-primary" id="aiSend"><i class="fas fa-paper-plane"></i></button>
+            </div>
+            <div class="ai-suggestions">
+              <button class="suggestion">Top 5 customers</button>
+              <button class="suggestion">Low stock items</button>
+              <button class="suggestion">Revenue this month</button>
+              <button class="suggestion">Pending invoices</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- Settings Page -->
+        <section id="page-settings" class="page">
+          <div class="page-header">
+            <div>
+              <h1>Settings</h1>
+              <p>Manage your account & preferences</p>
+            </div>
+          </div>
+          <div class="settings-grid">
+            <div class="card">
+              <h3>Profile</h3>
+              <div class="form-group">
+                <label>Full Name</label>
+                <input type="text" value="Admin User" />
+              </div>
+              <div class="form-group">
+                <label>Email</label>
+                <input type="email" value="admin@rahmath.it" />
+              </div>
+              <div class="form-group">
+                <label>Role</label>
+                <input type="text" value="Administrator" disabled />
+              </div>
+              <button class="btn btn-primary">Save Changes</button>
+            </div>
+            <div class="card">
+              <h3>Preferences</h3>
+              <div class="form-group">
+                <label>Theme</label>
+                <select id="settingsTheme">
+                  <option value="system">System</option>
+                  <option value="light">Light</option>
+                  <option value="dark">Dark</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Language</label>
+                <select>
+                  <option>English</option>
+                  <option>Tamil</option>
+                </select>
+              </div>
+              <div class="form-group">
+                <label>Currency</label>
+                <select>
+                  <option>INR (₹)</option>
+                  <option>USD ($)</option>
+                </select>
+              </div>
+            </div>
+            <div class="card">
+              <h3>Company Info</h3>
+              <div class="form-group">
+                <label>Company Name</label>
+                <input type="text" value="RAHMATH.IT Solution" />
+              </div>
+              <div class="form-group">
+                <label>GSTIN</label>
+                <input type="text" placeholder="Enter GSTIN" />
+              </div>
+              <div class="form-group">
+                <label>Address</label>
+                <textarea rows="3" placeholder="Business address"></textarea>
+              </div>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- Notification Toast -->
+  <div class="toast" id="toast"></div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>
